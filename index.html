@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Futuristic Spacecraft Control Interface portfolio case study in a terminal editorial visual system."
+    />
+    <title>Futuristic Spacecraft Control Interface</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scanline" aria-hidden="true"></div>
+
+    <div class="sticky-frame" aria-hidden="true">
+      <span class="corner corner-tl">S</span>
+      <span class="corner corner-tr">C</span>
+      <span class="corner corner-bl">I</span>
+      <span class="corner corner-br">F</span>
+    </div>
+
+    <header class="terminal-bar">
+      <a class="terminal-mark" href="#top" aria-label="Go to top">
+        <span>&gt;|&lt;</span>
+        <span>MISSION-UI</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#problem">Problem</a>
+        <a href="#system">System</a>
+        <a href="#modules">Modules</a>
+        <a href="#architecture">Architecture</a>
+      </nav>
+      <div class="progress-readout" aria-hidden="true">
+        <span id="progressBar">----------</span>
+      </div>
+      <button class="menu-toggle" type="button" aria-controls="menuOverlay" aria-expanded="false">
+        MENU
+      </button>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+      <div class="menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+        <button class="menu-close" type="button">CLOSE</button>
+        <a href="#top">00 / Launch</a>
+        <a href="#problem">01 / Problem</a>
+        <a href="#personas">02 / Operators</a>
+        <a href="#modules">03 / Modules</a>
+        <a href="#screens">04 / Screens</a>
+        <a href="#architecture">05 / Data Flow</a>
+        <a href="#future">06 / Future</a>
+      </div>
+    </div>
+
+    <main id="top">
+      <section class="hero section-block" aria-labelledby="heroTitle">
+        <canvas id="asciiCanvas" aria-hidden="true"></canvas>
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">PORTFOLIO CASE STUDY / MISSION CONTROL OS</p>
+            <h1 id="heroTitle">Spacecraft Control Interface</h1>
+            <p class="hero-lede">
+              A calm mission-control surface for oxygen, crew health, fuel, navigation, emergency
+              response, and AI-assisted flight decisions.
+            </p>
+            <div class="hero-meta" aria-label="Project snapshot">
+              <span>React</span>
+              <span>Three.js</span>
+              <span>WebSockets</span>
+              <span>AI Telemetry</span>
+            </div>
+          </div>
+          <aside class="mission-panel" aria-label="Mission preview">
+            <div class="panel-header">
+              <span>LIVE SIM</span>
+              <strong>MOON TRANSIT</strong>
+            </div>
+            <div class="orbit-map" aria-hidden="true">
+              <span class="planet earth"></span>
+              <span class="orbit-line"></span>
+              <span class="rocket-dot"></span>
+              <span class="planet moon"></span>
+            </div>
+            <dl class="mission-stats">
+              <div>
+                <dt>Progress</dt>
+                <dd>64%</dd>
+              </div>
+              <div>
+                <dt>Distance</dt>
+                <dd>145,000 km</dd>
+              </div>
+              <div>
+                <dt>Arrival</dt>
+                <dd>2 days</dd>
+              </div>
+            </dl>
+          </aside>
+          <div class="hero-bottom">
+            <div class="hero-status" aria-label="Live mission status preview">
+              <p>SYS.STATUS</p>
+              <strong>ORBITAL NOMINAL</strong>
+              <span>Speed 27,000 km/h / Fuel 78% / O2 93%</span>
+            </div>
+            <div class="hero-status" aria-label="Current AI recommendation">
+              <p>AI.RECOMMENDATION</p>
+              <strong>MAINTAIN COURSE</strong>
+              <span>Next check: cabin pressure and crew fatigue in 30 min</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section reveal" id="problem">
+        <div class="section-marker">
+          <span>01</span>
+          <p>SEC-01</p>
+          <h2>Problem</h2>
+        </div>
+        <div class="two-column">
+          <div class="large-serif">
+            Astronauts and ground teams need one operating surface that makes spacecraft health,
+            crew safety, navigation, and emergencies readable in seconds.
+          </div>
+          <div class="body-stack">
+            <p>
+              This project turns a resume idea into a portfolio-grade product: a mission-control
+              dashboard that combines NASA-style telemetry, vehicle diagnostics, cockpit warnings,
+              and an AI assistant into one real-time interface.
+            </p>
+            <div class="marquee" aria-hidden="true">
+              <span>OXYGEN / FUEL / CREW / NAVIGATION / COMMS / EMERGENCY / AI /</span>
+              <span>OXYGEN / FUEL / CREW / NAVIGATION / COMMS / EMERGENCY / AI /</span>
+            </div>
+            
+            <div class="terminal-widget" aria-label="Interactive Diagnostic Feed">
+              <div class="widget-header">
+                <span class="status-indicator online"></span>
+                <span class="widget-title">SYS-LOGS // INTERACTIVE_FEED</span>
+                <span class="speed-readout">9.6 kbps</span>
+              </div>
+              <div class="widget-console" id="widgetConsole" role="log" aria-live="polite">
+                <!-- Logs will be generated here by script.js -->
+              </div>
+              <div class="widget-actions">
+                <button type="button" class="widget-btn" id="pingBtn">PING VEHICLE</button>
+                <button type="button" class="widget-btn" id="dumpBtn">SYS DUMP</button>
+                <button type="button" class="widget-btn" id="clearBtn">CLEAR</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section reveal" id="personas">
+        <div class="section-marker">
+          <span>02</span>
+          <p>SEC-02</p>
+          <h2>Operators</h2>
+        </div>
+        <div class="personas-grid">
+          <article class="operator-card">
+            <span>PRIMARY</span>
+            <h3>Astronaut</h3>
+            <p>Needs oxygen levels, cabin pressure, route navigation, fuel monitoring, and alerts.</p>
+          </article>
+          <article class="operator-card">
+            <span>COMMAND</span>
+            <h3>Mission Commander</h3>
+            <p>Owns mission progress, crew status, warnings, and final operating decisions.</p>
+          </article>
+          <article class="operator-card">
+            <span>EARTH</span>
+            <h3>Ground Control</h3>
+            <p>Monitors telemetry, communication logs, health reports, and system interventions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section reveal" id="system">
+        <div class="section-marker">
+          <span>03</span>
+          <p>SEC-03</p>
+          <h2>System</h2>
+        </div>
+        <div class="dashboard-shell">
+          <div class="telemetry-panel critical">
+            <p>O2 RESERVE</p>
+            <strong>93%</strong>
+            <div class="meter"><span style="width: 93%"></span></div>
+          </div>
+          <div class="telemetry-panel">
+            <p>FUEL BANK</p>
+            <strong>78%</strong>
+            <div class="meter"><span style="width: 78%"></span></div>
+          </div>
+          <div class="telemetry-panel">
+            <p>CABIN PRESSURE</p>
+            <strong>STABLE</strong>
+            <div class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="telemetry-panel">
+            <p>MISSION PROGRESS</p>
+            <strong>64%</strong>
+            <div class="route-line"><span>EARTH</span><span>MOON</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section reveal" id="modules">
+        <div class="section-marker">
+          <span>04</span>
+          <p>SEC-04</p>
+          <h2>Modules</h2>
+        </div>
+        <p class="modules-copy">
+          To provide a unified operating surface for astronauts and ground teams, the interface is divided into core modules that make spacecraft health, crew safety, navigation, and emergency responses readable in seconds.
+        </p>
+        <div class="filter-row" aria-label="Module filters">
+          <button class="filter-button is-active" type="button" data-filter="all">ALL</button>
+          <button class="filter-button" type="button" data-filter="safety">SAFETY</button>
+          <button class="filter-button" type="button" data-filter="flight">FLIGHT</button>
+          <button class="filter-button" type="button" data-filter="support">SUPPORT</button>
+        </div>
+        <div class="module-grid">
+          <article class="module-card" data-category="safety">
+            <button class="bio-button" type="button" data-modal="oxygen">DETAIL</button>
+            <p>01 / SAFETY</p>
+            <h3>Oxygen Monitoring</h3>
+            <span>Tracks O2 generation, reserves, CO2, humidity, and air quality.</span>
+          </article>
+          <article class="module-card" data-category="safety">
+            <button class="bio-button" type="button" data-modal="crew">DETAIL</button>
+            <p>02 / SAFETY</p>
+            <h3>Crew Health</h3>
+            <span>Wearable data, fatigue analysis, stress risk, and rest recommendations.</span>
+          </article>
+          <article class="module-card" data-category="flight">
+            <button class="bio-button" type="button" data-modal="navigation">DETAIL</button>
+            <p>03 / FLIGHT</p>
+            <h3>Navigation</h3>
+            <span>3D route map, collision risk, fuel-efficient pathing, and course correction.</span>
+          </article>
+          <article class="module-card" data-category="support">
+            <button class="bio-button" type="button" data-modal="comms">DETAIL</button>
+            <p>04 / SUPPORT</p>
+            <h3>Communications</h3>
+            <span>Voice, video, emergency channels, and mission message logs.</span>
+          </article>
+          <article class="module-card" data-category="flight">
+            <button class="bio-button" type="button" data-modal="fuel">DETAIL</button>
+            <p>05 / FLIGHT</p>
+            <h3>Fuel Management</h3>
+            <span>Consumption rate, remaining fuel, duration forecast, and alerts.</span>
+          </article>
+          <article class="module-card" data-category="safety">
+            <button class="bio-button" type="button" data-modal="emergency">DETAIL</button>
+            <p>06 / SAFETY</p>
+            <h3>Emergency System</h3>
+            <span>Detects leaks, fire, radiation, equipment failure, and medical events.</span>
+          </article>
+          <article class="module-card" data-category="support">
+            <button class="bio-button" type="button" data-modal="ai">DETAIL</button>
+            <p>07 / SUPPORT</p>
+            <h3>AI Assistant</h3>
+            <span>Answers operator questions and summarizes telemetry in plain language.</span>
+          </article>
+          <article class="module-card" data-category="flight">
+            <button class="bio-button" type="button" data-modal="diagnostics">DETAIL</button>
+            <p>08 / FLIGHT</p>
+            <h3>Vehicle Diagnostics</h3>
+            <span>Monitors thruster status, structural integrity, and power distribution.</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section reveal" id="screens">
+        <div class="section-marker">
+          <span>05</span>
+          <p>SEC-05</p>
+          <h2>Screens</h2>
+        </div>
+        <div class="screen-list">
+          <a href="#top"><span>00</span> Login Screen</a>
+          <a href="#system"><span>01</span> Mission Selection</a>
+          <a href="#system"><span>02</span> Main Dashboard</a>
+          <a href="#modules"><span>03</span> Oxygen Module</a>
+          <a href="#modules"><span>04</span> Navigation Module</a>
+          <a href="#modules"><span>05</span> Crew Health Module</a>
+          <a href="#modules"><span>06</span> Emergency Module</a>
+          <a href="#future"><span>07</span> AI Assistant</a>
+          <a href="#modules"><span>08</span> Diagnostics Module</a>
+        </div>
+      </section>
+
+      <section class="content-section reveal" id="architecture">
+        <div class="section-marker">
+          <span>06</span>
+          <p>SEC-06</p>
+          <h2>Data Flow</h2>
+        </div>
+        <div class="architecture-grid">
+          <div class="architecture-node">SENSORS<br />O2 / CO2 / PRESSURE</div>
+          <div class="architecture-node">WEBSOCKET<br />REAL-TIME STREAM</div>
+          <div class="architecture-node">NODE + PYTHON<br />ANALYSIS LAYER</div>
+          <div class="architecture-node">REACT UI<br />COMMAND SURFACE</div>
+        </div>
+        <p class="architecture-copy">
+          Telemetry enters through spacecraft sensors, streams through WebSockets, is analyzed for
+          anomalies, then lands in a React interface with charts, alerts, and AI-assisted operator
+          summaries.
+        </p>
+      </section>
+
+      <section class="content-section reveal" id="future">
+        <div class="section-marker">
+          <span>07</span>
+          <p>SEC-07</p>
+          <h2>Future</h2>
+        </div>
+        <div class="future-panel">
+          <p>
+            Add a full Three.js orbital map, simulated sensor feeds, authentication, a PostgreSQL
+            mission archive, and OpenAI-powered command explanations for operators.
+          </p>
+          <a href="#top">RETURN TO LAUNCH</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="#problem">CASE STUDY</a>
+      <a href="#modules">MODULE INDEX</a>
+      <a href="#architecture">TECHNICAL FLOW</a>
+      <span>2026 / SPACECRAFT CONTROL INTERFACE</span>
+    </footer>
+
+    <div class="detail-modal" id="detailModal" aria-hidden="true">
+      <div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <button class="detail-close" type="button">CLOSE</button>
+        <p id="detailKicker">MODULE</p>
+        <h2 id="detailTitle">Module title</h2>
+        <p id="detailBody">Module details.</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
